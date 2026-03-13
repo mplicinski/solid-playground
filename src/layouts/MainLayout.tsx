@@ -20,14 +20,14 @@ const MainLayout = (props: ParentProps) => {
   const toggleCart = () => setCartOpen(!cartOpen());
 
   return (
-    <div>
+    <div class="bg-[#151517]">
       <div
         // header component above 'main', exists outside the 'container' class so it spreads across the entire screen width
-        class="sticky top-0 z-10 flex flex-row border-b-[1px] border-b-zinc-800"
+        class="sticky top-0 z-10 flex flex-row"
         classList={{
           'bg-zinc-200': darkTheme(),
           'text-black': darkTheme(),
-          'bg-zinc-950': !darkTheme(), // change the text back to light color if dark mode is off
+          'bg-[#09090b]': !darkTheme(), // change the text back to light color if dark mode is off
         }} // styles depending on darkTheme() value
       >
         {/* sun icon - toggle light & dark theme on the navbar element */}
@@ -54,9 +54,7 @@ const MainLayout = (props: ParentProps) => {
       </div>
 
       {/* main website content */}
-      <main class="container mx-auto" classList={{ light: darkTheme() }}>
-        {props.children}
-      </main>
+      <main class="container mx-auto">{props.children}</main>
     </div>
   );
 };

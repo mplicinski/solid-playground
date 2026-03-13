@@ -30,7 +30,7 @@
     @apply w-auto rounded bg-blue-500 px-4 py-2 text-base font-bold text-white;
   }
   a {
-    @apply relative rounded border-b-4 border-gray-700 bg-gray-500 px-4 py-1 text-white shadow transition-all duration-100 ease-in-out active:translate-y-0.5 active:border-b-transparent;
+    @apply relative rounded border-b-4 border-blue-700 bg-blue-500 px-4 py-1 font-bold text-white shadow transition-all duration-100 ease-in-out active:translate-y-0.5 active:border-b-transparent;
   }
   a:active {
     @apply translate-y-0.5 border-b-transparent;
