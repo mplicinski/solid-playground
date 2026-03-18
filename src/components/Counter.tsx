@@ -1,5 +1,6 @@
 import { createMemo, createSignal } from 'solid-js';
 
+import type { SignalType } from '@components/SignalVisualizer';
 import Button from '@components/ui/Button';
 
 const isBadNumber = (n: number) => {
@@ -23,7 +24,11 @@ const isPrime = (n: number) => {
   return true;
 };
 
-const Counter = () => {
+type CounterProps = {
+  onSignalPulse?: (type: SignalType, strength?: number) => void;
+};
+
+const Counter = (props: CounterProps) => {
   const [count, setCount] = createSignal(0);
   const [moves, setMoves] = createSignal(0);
   const [score, setScore] = createSignal(0);
@@ -84,6 +89,10 @@ const Counter = () => {
     } else {
       setLastGain(null);
     }
+  };
+
+  const emitPulse = (type: SignalType, strength = 1) => {
+    props.onSignalPulse?.(type, strength);
   };
 
   const resetRun = () => {
@@ -154,19 +163,51 @@ const Counter = () => {
           </div>
         </div>
       </div>
-
       <div class="mx-auto mt-4 flex w-fit items-center justify-center gap-2">
-        <Button onClick={() => doMove((c) => c + 1)}>add 1</Button>
+        <Button
+          onClick={() => {
+            doMove((c) => c + 1);
+            emitPulse('add', 0.9);
+          }}
+        >
+          add 1
+        </Button>
 
-        <Button onClick={() => doMove((c) => c - 1)}>minus 1</Button>
+        <Button
+          onClick={() => {
+            doMove((c) => c - 1);
+            emitPulse('subtract', 0.8);
+          }}
+        >
+          minus 1
+        </Button>
 
-        <Button onClick={() => doMove((c) => c * 2)}>times 2</Button>
+        <Button
+          onClick={() => {
+            doMove((c) => c * 2);
+            emitPulse('multiply', 1.2);
+          }}
+        >
+          times 2
+        </Button>
 
-        <Button onClick={() => doMove((c) => Math.trunc(c / 2))}>
+        <Button
+          onClick={() => {
+            doMove((c) => Math.trunc(c / 2));
+            emitPulse('divide', 0.7);
+          }}
+        >
           divide 2
         </Button>
 
-        <Button onClick={resetRun}>reset</Button>
+        <Button
+          onClick={() => {
+            resetRun();
+            emitPulse('reset', 1);
+          }}
+        >
+          reset
+        </Button>
       </div>
     </div>
   );

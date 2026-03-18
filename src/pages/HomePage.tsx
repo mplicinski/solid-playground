@@ -1,9 +1,13 @@
 import solidLogo from '@assets/solid.svg';
 
+import { For, createSignal } from 'solid-js';
 import Card from '@components/Card';
 import Counter from '@components/Counter';
 import ColorChanger from '@components/ColorChanger';
-import { For } from 'solid-js';
+import SignalVisualizer, {
+  type SignalPulse,
+  type SignalType,
+} from '@components/SignalVisualizer';
 
 // array of card data, can be looped over with a component
 const cards = [
@@ -31,19 +35,30 @@ const cards = [
 ];
 
 const HomePage = () => {
+  const [signalPulse, setSignalPulse] = createSignal<SignalPulse | null>(null);
+
+  const triggerSignalPulse = (type: SignalType, strength = 1) => {
+    setSignalPulse({
+      id: Date.now(),
+      type,
+      strength,
+    });
+  };
+
   return (
     <div>
-      <div class="section-min-height flex flex-col items-center justify-center">
+      <div class="section-min-height relative flex flex-col items-center justify-center overflow-hidden px-4 pb-24">
         <div class="my-4 flex flex-row space-x-2">
           <h1 class="text-4xl font-bold">Solid Playground</h1>
           <img src={solidLogo} alt="SolidJS Logo" class="h-10" />
         </div>
-        <Counter />
+        <Counter onSignalPulse={triggerSignalPulse} />
         <div class="mt-2">
-          <ColorChanger />
+          <ColorChanger onSignalPulse={triggerSignalPulse} />
+          <SignalVisualizer pulse={signalPulse()} />
         </div>
       </div>
-      <div class="my grid grid-cols-4 gap-10 py-2">
+      <div class="my-4 grid grid-cols-4 gap-10 py-2">
         <Card // special home page card, button returns window to top of page
           title="Home Page"
           text="Displays a hero section with counter widget and color chnaging button. Below are these cards that reprent various pages and experiments available in this application"

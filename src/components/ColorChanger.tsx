@@ -1,8 +1,13 @@
 import { createSignal } from 'solid-js';
+import type { SignalType } from '@components/SignalVisualizer';
 
 import Button from '@components/ui/Button';
 
-const ColorChanger = () => {
+type ColorChangerProps = {
+  onSignalPulse?: (type: SignalType, strength?: number) => void;
+};
+
+const ColorChanger = (props: ColorChangerProps) => {
   const [bgColor, setBgColor] = createSignal('bg-blue-500 border-blue-700');
 
   // function to generate a random Tailwind background & border(shadow) color classes
@@ -21,6 +26,7 @@ const ColorChanger = () => {
   };
 
   const handleClick = () => {
+    props.onSignalPulse?.('color', 1);
     setBgColor(getRandomColor(bgColor()));
   };
 
